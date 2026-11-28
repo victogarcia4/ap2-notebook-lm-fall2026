@@ -1,5 +1,6 @@
 import React from 'react';
 import { Student } from '../types';
+import { formatPublicName, maskStudentId } from '../utils/privacy';
 import { Printer, Copy, Headphones, X, Award, FileText, Check, BookOpen, ExternalLink, Gamepad2, Sparkles } from 'lucide-react';
 import GeminiNotebookName from './GeminiNotebookName';
 
@@ -19,6 +20,10 @@ export default function LearningContractModal({
   onCopyMarkdown
 }: LearningContractModalProps) {
   if (!isOpen || !student) return null;
+
+  const isInstructor = student.level === 'Instructor' || student.id === 'INSTRUCTOR';
+  const displayName = formatPublicName(student.name, isInstructor);
+  const maskedId = maskStudentId(student.id);
 
   return (
     <div className="fixed inset-0 bg-[#1E293B]/60 backdrop-blur-md flex items-center justify-center z-50 p-4">
@@ -71,11 +76,11 @@ export default function LearningContractModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-white border-2 border-[#1E293B] p-4 rounded-xl mb-6 shadow-sm font-semibold">
             <div>
               <p className="text-[#8B5CF6] font-display font-black uppercase text-[9px] tracking-wider mb-0.5">STUDENT SCHOLAR:</p>
-              <p className="text-sm font-black text-[#1E293B]">{student.name}</p>
+              <p className="text-sm font-black text-[#1E293B]">{displayName}</p>
             </div>
             <div>
               <p className="text-[#8B5CF6] font-display font-black uppercase text-[9px] tracking-wider mb-0.5">STUDENT ID:</p>
-              <p className="text-sm font-mono text-[#1E293B] font-black">{student.id}</p>
+              <p className="text-sm font-mono text-[#1E293B] font-black">{maskedId}</p>
             </div>
             <div>
               <p className="text-[#8B5CF6] font-display font-black uppercase text-[9px] tracking-wider mb-0.5">ACADEMIC LEVEL:</p>

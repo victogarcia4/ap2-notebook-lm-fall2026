@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { SubmittedNotebook } from '../types';
+import { formatPublicName } from '../utils/privacy';
 import { BookOpen, ExternalLink, Plus, Search, User, Award, CheckCircle, Info, Sparkles, X, Lock, Unlock, Trash2, Loader2, AlertTriangle, Shield } from 'lucide-react';
 import GeminiNotebookName from './GeminiNotebookName';
 
@@ -290,7 +291,8 @@ export default function SubmittedNotebooks() {
   const handleDelete = async (notebookId: string) => {
     const target = notebooks.find(nb => nb.id === notebookId);
     if (!target) return;
-    if (!confirm(`Delete "${target.title}" by ${target.author}? This will commit the change to GitHub.`)) return;
+    const displayAuthor = formatPublicName(target.author, target.role === 'instructor');
+    if (!confirm(`Delete "${target.title}" by ${displayAuthor}? This will commit the change to GitHub.`)) return;
 
     const updatedList = notebooks.filter(nb => nb.id !== notebookId);
     setIsSaving(true);
@@ -315,15 +317,22 @@ export default function SubmittedNotebooks() {
   const examNotebooks = notebooks
     .filter(nb => nb.examId === selectedExamTab)
     .filter(nb => {
+      const displayAuthor = formatPublicName(nb.author, nb.role === 'instructor');
+      const query = search.toLowerCase();
       const matchesSearch =
-        nb.title.toLowerCase().includes(search.toLowerCase()) ||
-        nb.author.toLowerCase().includes(search.toLowerCase()) ||
-        nb.topic.toLowerCase().includes(search.toLowerCase()) ||
-        nb.description.toLowerCase().includes(search.toLowerCase());
+        nb.title.toLowerCase().includes(query) ||
+        displayAuthor.toLowerCase().includes(query) ||
+        nb.author.toLowerCase().includes(query) ||
+        nb.topic.toLowerCase().includes(query) ||
+        nb.description.toLowerCase().includes(query);
       const matchesRole = filterRole === 'all' || nb.role === filterRole;
       return matchesSearch && matchesRole;
     })
-    .sort((first, second) => first.author.localeCompare(second.author));
+    .sort((first, second) =>
+      formatPublicName(first.author, first.role === 'instructor').localeCompare(
+        formatPublicName(second.author, second.role === 'instructor')
+      )
+    );
 
 
   // ── Render ───────────────────────────────────────────────────────────────
@@ -716,7 +725,7 @@ export default function SubmittedNotebooks() {
                         <div className="flex items-start justify-between gap-3 mb-4">
                           <div>
                             <p className="text-[9px] font-display font-black uppercase tracking-wider text-[#64748B] mb-1">Student / Scholar</p>
-                            <p className="font-display font-black text-[#1E293B] leading-tight">{notebook.author}</p>
+                            <p className="font-display font-black text-[#1E293B] leading-tight">{formatPublicName(notebook.author, isInstructor)}</p>
                           </div>
                           <span className={`inline-flex items-center gap-1.5 text-[10px] font-display font-black uppercase px-2.5 py-1 rounded-full border-2 border-[#1E293B] ${
                             isInstructor ? 'bg-[#F472B6] text-white' : 'bg-[#34D399] text-[#1E293B]'

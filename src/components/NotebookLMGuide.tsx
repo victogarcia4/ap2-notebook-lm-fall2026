@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Student } from '../types';
+import { formatPublicName, maskStudentId } from '../utils/privacy';
 import { Sparkles, Copy, CheckCircle, Info, GraduationCap, ArrowRight, Zap, RefreshCw } from 'lucide-react';
 import GeminiNotebookName from './GeminiNotebookName';
 
@@ -159,11 +160,14 @@ export default function NotebookLMGuide({ students, selectedStudentIdx }: Notebo
                 onChange={(e) => setStudentIndex(parseInt(e.target.value))}
                 className="w-full px-3 py-2.5 border-2 border-[#1E293B] rounded-xl bg-[#FFFDF5] text-[#1E293B] outline-none focus:ring-2 focus:ring-[#8B5CF6] text-sm cursor-pointer font-bold"
               >
-                {students.map((student, idx) => (
-                  <option key={student.id} value={idx}>
-                    {student.name} ({student.id})
-                  </option>
-                ))}
+                {students.map((student, idx) => {
+                  const isInstructor = student.level === 'Instructor' || student.id === 'INSTRUCTOR';
+                  return (
+                    <option key={student.id} value={idx}>
+                      {formatPublicName(student.name, isInstructor)} ({maskStudentId(student.id)})
+                    </option>
+                  );
+                })}
               </select>
             </div>
 

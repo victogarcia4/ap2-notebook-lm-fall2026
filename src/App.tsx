@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Student, DistributionPolicy, AcademicSession } from './types';
 import { defaultStudents } from './data/students';
 import { hapsOutcomes } from './data/outcomes';
+import { formatPublicName, maskStudentId } from './utils/privacy';
 
 // Subcomponents
 import Hero from './components/Hero';
@@ -137,7 +138,8 @@ export default function App() {
   const handleCopyClipboard = () => {
     let tsv = "Student ID\tStudent Name\tAcademic Level\tExam 1 Outcome\tExam 2 Outcome\tExam 3 Outcome\tExam 4 Outcome\tExam 5 Outcome\n";
     students.forEach(s => {
-      tsv += `${s.id}\t${s.name}\t${s.level}\t${s.exam1?.id || ""}\t${s.exam2?.id || ""}\t${s.exam3?.id || ""}\t${s.exam4?.id || ""}\t${s.exam5?.id || ""}\n`;
+      const isInstructor = s.level === 'Instructor' || s.id === 'INSTRUCTOR';
+      tsv += `${maskStudentId(s.id)}\t${formatPublicName(s.name, isInstructor)}\t${s.level}\t${s.exam1?.id || ""}\t${s.exam2?.id || ""}\t${s.exam3?.id || ""}\t${s.exam4?.id || ""}\t${s.exam5?.id || ""}\n`;
     });
 
     navigator.clipboard.writeText(tsv).then(() => {
@@ -151,7 +153,8 @@ export default function App() {
   const handleDownloadCSV = () => {
     let csv = "Student ID,Student Name,Level,Exam 1 L.O.,Exam 1 Description,Exam 2 L.O.,Exam 2 Description,Exam 3 L.O.,Exam 3 Description,Exam 4 L.O.,Exam 4 Description,Exam 5 L.O.,Exam 5 Description\n";
     students.forEach(s => {
-      csv += `"${s.id}","${s.name}","${s.level}","${s.exam1?.id || ""}","${(s.exam1?.desc || "").replace(/"/g, '""')}","${s.exam2?.id || ""}","${(s.exam2?.desc || "").replace(/"/g, '""')}","${s.exam3?.id || ""}","${(s.exam3?.desc || "").replace(/"/g, '""')}","${s.exam4?.id || ""}","${(s.exam4?.desc || "").replace(/"/g, '""')}","${s.exam5?.id || ""}","${(s.exam5?.desc || "").replace(/"/g, '""')}"\n`;
+      const isInstructor = s.level === 'Instructor' || s.id === 'INSTRUCTOR';
+      csv += `"${maskStudentId(s.id)}","${formatPublicName(s.name, isInstructor)}","${s.level}","${s.exam1?.id || ""}","${(s.exam1?.desc || "").replace(/"/g, '""')}","${s.exam2?.id || ""}","${(s.exam2?.desc || "").replace(/"/g, '""')}","${s.exam3?.id || ""}","${(s.exam3?.desc || "").replace(/"/g, '""')}","${s.exam4?.id || ""}","${(s.exam4?.desc || "").replace(/"/g, '""')}","${s.exam5?.id || ""}","${(s.exam5?.desc || "").replace(/"/g, '""')}"\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -169,14 +172,15 @@ export default function App() {
     const student = students[selectedStudentIdx];
     if (!student) return;
 
+    const isInstructor = student.level === 'Instructor' || student.id === 'INSTRUCTOR';
     const md = `
 # Mastery Learning Covenant
 **Course:** Human Anatomy & Physiology II (BIOL 2402)
 **Instructor:** Prof. Victor Garcia Martinez
 
 ## Student Profile
-* **Name:** ${student.name}
-* **ID:** ${student.id}
+* **Name:** ${formatPublicName(student.name, isInstructor)}
+* **ID:** ${maskStudentId(student.id)}
 * **Level:** ${student.level}
 
 ## Assigned HAPS Learning Outcomes
@@ -355,11 +359,11 @@ ${student.extraCredit ? `\n## Extra Credit Submissions\n* **⭐ ${student.extraC
             <div className="grid grid-cols-2 gap-4 text-xs bg-gray-50 border border-dashed border-gray-200 p-4 rounded-lg mb-6 leading-relaxed">
               <div>
                 <p className="text-gray-500 font-semibold uppercase text-[9px] tracking-wider mb-0.5">STUDENT SCHOLAR:</p>
-                <p className="text-sm font-bold text-gray-900">{student.name}</p>
+                <p className="text-sm font-bold text-gray-900">{formatPublicName(student.name, student.level === 'Instructor' || student.id === 'INSTRUCTOR')}</p>
               </div>
               <div>
                 <p className="text-gray-500 font-semibold uppercase text-[9px] tracking-wider mb-0.5">STUDENT ID:</p>
-                <p className="text-sm font-mono text-gray-900">{student.id}</p>
+                <p className="text-sm font-mono text-gray-900">{maskStudentId(student.id)}</p>
               </div>
               <div>
                 <p className="text-gray-500 font-semibold uppercase text-[9px] tracking-wider mb-0.5">ACADEMIC LEVEL:</p>

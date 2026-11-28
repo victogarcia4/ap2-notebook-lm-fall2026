@@ -845,8 +845,31 @@
     "topic": "Development — Gastrulation & Primitive Streak (AP-19-T-03-01)",
     "description": "Define gastrulation timeline and structural formation of primitive streak, node, and blastopore.",
     "createdAt": "2026-11-25"
+  },
+  {
+    "id": "notebook-dacus-lynli-exam5",
+    "title": "Male Reproductive Anatomy & Accessory Semen Glands NotebookLM (AP-19-T-01-01)",
+    "url": "https://notebook.google.com/notebook/f1a4a5d0-1380-4ca1-aa49-c17a8d6d2832",
+    "author": "Dacus, Lynli",
+    "role": "student",
+    "examId": "exam5",
+    "topic": "Reproduction — Male Reproductive Anatomy & Accessory Glands (AP-19-T-01-01)",
+    "description": "Describe anatomical relationships of testes, epididymis, vas deferens, and accessory semen glands.",
+    "createdAt": "2026-11-28"
+  },
+  {
+    "id": "notebook-sallam-noor-exam5",
+    "title": "Foundational Genetics, Alleles & Dominance NotebookLM (AP-19-T-11-01)",
+    "url": "https://notebook.google.com/notebook/a8490ddd-f1bb-4415-b524-bfcc91bf9fd6?authuser=1",
+    "author": "Sallam, Noor",
+    "role": "student",
+    "examId": "exam5",
+    "topic": "Genetics — Genotype, Phenotype & Allele Variation (AP-19-T-11-01)",
+    "description": "Define homozygous, heterozygous, genotype, phenotype, allele variation, dominant and recessive genes.",
+    "createdAt": "2026-11-28"
   }
 ]
+
 
 
 

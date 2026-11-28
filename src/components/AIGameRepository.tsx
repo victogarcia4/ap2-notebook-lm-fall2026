@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { SubmittedGame } from '../types';
+import { formatPublicName } from '../utils/privacy';
 import { Gamepad2, ExternalLink, Plus, Search, User, Award, CheckCircle, Info, Sparkles, X, Lock, Unlock, Trash2, Loader2, AlertTriangle, Shield } from 'lucide-react';
 
 import localGames from '@/data/games.json';
@@ -259,7 +260,8 @@ export default function AIGameRepository() {
   const handleDelete = async (gameId: string) => {
     const target = games.find(g => g.id === gameId);
     if (!target) return;
-    if (!confirm(`Delete game "${target.title}" by ${target.author}? This will commit the change to GitHub.`)) return;
+    const displayAuthor = formatPublicName(target.author, target.role === 'instructor');
+    if (!confirm(`Delete game "${target.title}" by ${displayAuthor}? This will commit the change to GitHub.`)) return;
 
     const updatedList = games.filter(g => g.id !== gameId);
     setIsSaving(true);
@@ -278,11 +280,14 @@ export default function AIGameRepository() {
   // ── Filtering ───────────────────────────────────────────────────────────
 
   const filteredGames = games.filter(g => {
+    const displayAuthor = formatPublicName(g.author, g.role === 'instructor');
+    const query = search.toLowerCase();
     const matchesSearch =
-      g.title.toLowerCase().includes(search.toLowerCase()) ||
-      g.author.toLowerCase().includes(search.toLowerCase()) ||
-      g.topic.toLowerCase().includes(search.toLowerCase()) ||
-      g.description.toLowerCase().includes(search.toLowerCase());
+      g.title.toLowerCase().includes(query) ||
+      displayAuthor.toLowerCase().includes(query) ||
+      g.author.toLowerCase().includes(query) ||
+      g.topic.toLowerCase().includes(query) ||
+      g.description.toLowerCase().includes(query);
     const matchesExam = filterExam === 'all' || g.examId === filterExam;
     const matchesRole = filterRole === 'all' || g.role === filterRole;
     return matchesSearch && matchesExam && matchesRole;
@@ -448,7 +453,7 @@ export default function AIGameRepository() {
                     required
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
-                    placeholder="e.g. Yetzi Roque"
+                    placeholder="e.g. First L."
                     className="w-full px-3 py-2.5 border-2 border-[#1E293B] rounded-xl bg-[#FFFDF5] text-[#1E293B] outline-none focus:ring-2 focus:ring-[#8B5CF6] text-sm font-medium"
                   />
                 </div>
@@ -645,7 +650,7 @@ export default function AIGameRepository() {
                     <div className="flex items-start justify-between gap-3 mb-4">
                       <div>
                         <p className="text-[9px] font-display font-black uppercase tracking-wider text-[#64748B] mb-1">Scholar Creator</p>
-                        <p className="font-display font-black text-[#1E293B] text-base leading-tight">{game.author}</p>
+                        <p className="font-display font-black text-[#1E293B] text-base leading-tight">{formatPublicName(game.author, isInstructor)}</p>
                       </div>
                       <div className="flex flex-col items-end gap-1.5">
                         <span className={`inline-flex items-center gap-1 text-[10px] font-display font-black uppercase px-2.5 py-1 rounded-full border-2 border-[#1E293B] ${

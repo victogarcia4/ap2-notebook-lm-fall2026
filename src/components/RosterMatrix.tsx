@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Student, AcademicSession } from '../types';
 import { hapsOutcomes } from '../data/outcomes';
+import { formatPublicName, maskStudentId } from '../utils/privacy';
 import { Search, Clipboard, Download, Printer, Settings, Award, BookOpen, ExternalLink, Gamepad2, Sparkles } from 'lucide-react';
 
 interface RosterMatrixProps {
@@ -30,7 +31,12 @@ export default function RosterMatrix({
 
   const filteredStudents = students.filter(student => {
     const query = search.toLowerCase();
+    const isInstructor = student.level === 'Instructor' || student.id === 'INSTRUCTOR';
+    const displayName = formatPublicName(student.name, isInstructor);
+    const maskedId = maskStudentId(student.id);
     const matchesQuery = 
+      displayName.toLowerCase().includes(query) ||
+      maskedId.toLowerCase().includes(query) ||
       student.name.toLowerCase().includes(query) ||
       student.id.includes(query) ||
       (student.exam1?.id.toLowerCase() || "").includes(query) ||
@@ -182,13 +188,18 @@ export default function RosterMatrix({
               <tbody className="divide-y-2 divide-[#1E293B] text-[13px] text-[#1E293B] font-semibold">
                 {filteredStudents.map((student, idx) => {
                   const levelClass = student.level.toLowerCase();
+                  const isInstructor = student.level === 'Instructor' || student.id === 'INSTRUCTOR';
+                  const displayName = formatPublicName(student.name, isInstructor);
+                  const maskedId = maskStudentId(student.id);
+                  const studentIdx = students.findIndex(s => s.id === student.id);
+                  const targetIdx = studentIdx >= 0 ? studentIdx : idx;
                   return (
                     <tr key={student.id} className="hover:bg-gray-50/80 transition-colors">
                       <td className="p-4 font-mono text-center border-r-2 border-[#1E293B] text-[#64748B] font-bold">{idx + 1}</td>
-                      <td className="p-4 font-mono text-xs border-r-2 border-[#1E293B] text-[#64748B] font-bold tracking-wide">{student.id}</td>
+                      <td className="p-4 font-mono text-xs border-r-2 border-[#1E293B] text-[#64748B] font-bold tracking-wide">{maskedId}</td>
                       <td className="p-4 font-display font-bold text-base border-r-2 border-[#1E293B] text-[#1E293B]">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span>{student.name}</span>
+                          <span>{displayName}</span>
                           {student.extraCredit && (
                             <span
                               title={`Extra Credit: ${student.extraCredit.title}`}
@@ -215,7 +226,7 @@ export default function RosterMatrix({
                         {student.exam1 && (
                           <div className="flex flex-col items-center gap-1">
                             <span
-                              onClick={() => onShowOutcomeDetails('exam1', idx)}
+                              onClick={() => onShowOutcomeDetails('exam1', targetIdx)}
                               title={student.exam1.desc}
                               className="inline-block text-[10px] font-mono font-black text-[#1E293B] bg-[#FFFDF5] border-2 border-[#1E293B] rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-[#8B5CF6] hover:text-white transition-all hover:scale-105 active:scale-95 truncate max-w-[110px]"
                             >
@@ -226,7 +237,7 @@ export default function RosterMatrix({
                                 href={student.notebookLinks.exam1}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Open ${student.name}'s Exam 1 NotebookLM`}
+                                title={`Open ${displayName}'s Exam 1 NotebookLM`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-[#8B5CF6] hover:text-white bg-[#EDE9FE] hover:bg-[#8B5CF6] border border-[#8B5CF6] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -240,7 +251,7 @@ export default function RosterMatrix({
                                 href={student.gameLinks.exam1.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Play ${student.name}'s AI Game: ${student.gameLinks.exam1.title}`}
+                                title={`Play ${displayName}'s AI Game: ${student.gameLinks.exam1.title}`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-amber-950 hover:text-white bg-amber-300 hover:bg-amber-600 border border-[#1E293B] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -256,7 +267,7 @@ export default function RosterMatrix({
                         {student.exam2 && (
                           <div className="flex flex-col items-center gap-1">
                             <span
-                              onClick={() => onShowOutcomeDetails('exam2', idx)}
+                              onClick={() => onShowOutcomeDetails('exam2', targetIdx)}
                               title={student.exam2.desc}
                               className="inline-block text-[10px] font-mono font-black text-[#1E293B] bg-[#FFFDF5] border-2 border-[#1E293B] rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-[#F472B6] hover:text-white transition-all hover:scale-105 active:scale-95 truncate max-w-[110px]"
                             >
@@ -267,7 +278,7 @@ export default function RosterMatrix({
                                 href={student.notebookLinks.exam2}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Open ${student.name}'s Exam 2 NotebookLM`}
+                                title={`Open ${displayName}'s Exam 2 NotebookLM`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-[#DB2777] hover:text-white bg-[#FCE7F3] hover:bg-[#DB2777] border border-[#DB2777] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -281,7 +292,7 @@ export default function RosterMatrix({
                                 href={student.gameLinks.exam2.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Play ${student.name}'s AI Game: ${student.gameLinks.exam2.title}`}
+                                title={`Play ${displayName}'s AI Game: ${student.gameLinks.exam2.title}`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-amber-950 hover:text-white bg-amber-300 hover:bg-amber-600 border border-[#1E293B] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -297,7 +308,7 @@ export default function RosterMatrix({
                         {student.exam3 && (
                           <div className="flex flex-col items-center gap-1">
                             <span
-                              onClick={() => onShowOutcomeDetails('exam3', idx)}
+                              onClick={() => onShowOutcomeDetails('exam3', targetIdx)}
                               title={student.exam3.desc}
                               className="inline-block text-[10px] font-mono font-black text-[#1E293B] bg-[#FFFDF5] border-2 border-[#1E293B] rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-[#FBBF24] hover:text-[#1E293B] transition-all hover:scale-105 active:scale-95 truncate max-w-[110px]"
                             >
@@ -308,7 +319,7 @@ export default function RosterMatrix({
                                 href={student.notebookLinks.exam3}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Open ${student.name}'s Exam 3 NotebookLM`}
+                                title={`Open ${displayName}'s Exam 3 NotebookLM`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-[#B45309] hover:text-white bg-[#FEF3C7] hover:bg-[#B45309] border border-[#B45309] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -322,7 +333,7 @@ export default function RosterMatrix({
                                 href={student.gameLinks.exam3.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Play ${student.name}'s AI Game: ${student.gameLinks.exam3.title}`}
+                                title={`Play ${displayName}'s AI Game: ${student.gameLinks.exam3.title}`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-amber-950 hover:text-white bg-amber-300 hover:bg-amber-600 border border-[#1E293B] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -338,7 +349,7 @@ export default function RosterMatrix({
                         {student.exam4 && (
                           <div className="flex flex-col items-center gap-1">
                             <span
-                              onClick={() => onShowOutcomeDetails('exam4', idx)}
+                              onClick={() => onShowOutcomeDetails('exam4', targetIdx)}
                               title={student.exam4.desc}
                               className="inline-block text-[10px] font-mono font-black text-[#1E293B] bg-[#FFFDF5] border-2 border-[#1E293B] rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-[#34D399] hover:text-[#1E293B] transition-all hover:scale-105 active:scale-95 truncate max-w-[110px]"
                             >
@@ -349,7 +360,7 @@ export default function RosterMatrix({
                                 href={student.notebookLinks.exam4}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Open ${student.name}'s Exam 4 NotebookLM`}
+                                title={`Open ${displayName}'s Exam 4 NotebookLM`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-[#047857] hover:text-white bg-[#D1FAE5] hover:bg-[#047857] border border-[#047857] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -363,7 +374,7 @@ export default function RosterMatrix({
                                 href={student.gameLinks.exam4.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Play ${student.name}'s AI Game: ${student.gameLinks.exam4.title}`}
+                                title={`Play ${displayName}'s AI Game: ${student.gameLinks.exam4.title}`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-amber-950 hover:text-white bg-amber-300 hover:bg-amber-600 border border-[#1E293B] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -379,7 +390,7 @@ export default function RosterMatrix({
                         {student.exam5 && (
                           <div className="flex flex-col items-center gap-1">
                             <span
-                              onClick={() => onShowOutcomeDetails('exam5', idx)}
+                              onClick={() => onShowOutcomeDetails('exam5', targetIdx)}
                               title={student.exam5.desc}
                               className="inline-block text-[10px] font-mono font-black text-[#1E293B] bg-[#FFFDF5] border-2 border-[#1E293B] rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-[#8B5CF6] hover:text-white transition-all hover:scale-105 active:scale-95 truncate max-w-[110px]"
                             >
@@ -390,7 +401,7 @@ export default function RosterMatrix({
                                 href={student.notebookLinks.exam5}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Open ${student.name}'s Exam 5 NotebookLM`}
+                                title={`Open ${displayName}'s Exam 5 NotebookLM`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-[#8B5CF6] hover:text-white bg-[#EDE9FE] hover:bg-[#8B5CF6] border border-[#8B5CF6] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -404,7 +415,7 @@ export default function RosterMatrix({
                                 href={student.gameLinks.exam5.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title={`Play ${student.name}'s AI Game: ${student.gameLinks.exam5.title}`}
+                                title={`Play ${displayName}'s AI Game: ${student.gameLinks.exam5.title}`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1 text-[9px] font-display font-black text-amber-950 hover:text-white bg-amber-300 hover:bg-amber-600 border border-[#1E293B] rounded-md px-1.5 py-0.5 transition-all shadow-xs active:translate-y-[1px]"
                               >
@@ -418,7 +429,7 @@ export default function RosterMatrix({
                       </td>
                       <td className="p-4 text-center">
                         <button
-                          onClick={() => onOpenContract(idx)}
+                          onClick={() => onOpenContract(targetIdx)}
                           className="inline-flex items-center gap-1.5 bg-[#FFFDF5] hover:bg-[#FBBF24] text-[#1E293B] text-[10px] font-display font-black uppercase tracking-wider px-3 py-2 rounded-xl border-2 border-[#1E293B] transition-all cursor-pointer pop-shadow-sm active:translate-y-[1px]"
                         >
                           <Printer className="w-3.5 h-3.5" />
