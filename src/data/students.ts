@@ -388,6 +388,18 @@ export const defaultStudents: Student[] = [
       exam2: "https://notebook.google.com/notebook/ec5980e4-e947-409e-95c6-d023b9908d78",
       exam3: "https://notebook.google.com/notebook/db5e36bb-1628-4d85-bf6c-db2fd8775085",
       exam5: "https://notebook.google.com/notebook/fc604dc6-06b7-4c63-bbfc-dee672b05ede"
+    },
+    gameLinks: {
+      exam3: {
+        title: "Proportion Lab",
+        url: "https://proportionlab-a-p-nutrition-metabolism.ai.studio/"
+      }
+    },
+    extraCredit: {
+      title: "Proportion Lab",
+      url: "https://proportionlab-a-p-nutrition-metabolism.ai.studio/",
+      topic: "Metabolism & Nutrition — Proportion Lab A&P Nutrition & Metabolism Simulation",
+      examId: "exam3"
     }
   },
   { 

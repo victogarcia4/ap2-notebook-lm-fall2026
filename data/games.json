@@ -64,7 +64,19 @@
     "topic": "Urinary — Micturition Reflex & Autonomic Pathways Bloom Quest (Extra Credit)",
     "description": "Extra Credit Interactive AI Game: Interactive urinary tract bloom quest built on Lovable mastering detrusor innervation, internal/external sphincter mechanics, and pontine control.",
     "createdAt": "2026-11-06"
+  },
+  {
+    "id": "game-lopez-jesus-proportion-lab",
+    "title": "Proportion Lab",
+    "url": "https://proportionlab-a-p-nutrition-metabolism.ai.studio/",
+    "author": "Lopez, Jesus",
+    "role": "student",
+    "examId": "exam3",
+    "topic": "Metabolism & Nutrition — Proportion Lab A&P Nutrition & Metabolism Simulation (Extra Credit)",
+    "description": "Extra Credit Interactive AI Game: Interactive nutrition and metabolism lab simulation exploring macronutrient proportions, energy balance, and metabolic pathways.",
+    "createdAt": "2026-12-02"
   }
 ]
+
 
 

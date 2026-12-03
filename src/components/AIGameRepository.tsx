@@ -80,13 +80,30 @@ export default function AIGameRepository() {
       const res = await fetch(API_BASE);
       if (!res.ok) throw new Error(`Server returned ${res.status}`);
       const data: SubmittedGame[] = await res.json();
-      setGames(data);
-      localStorage.setItem('biol2402_games', JSON.stringify(data));
+      const combined = Array.isArray(data) ? [...data] : [];
+      FALLBACK_GAMES.forEach(fallback => {
+        if (!combined.some(g => g.url === fallback.url || g.id === fallback.id)) {
+          combined.push(fallback);
+        }
+      });
+      setGames(combined);
+      localStorage.setItem('biol2402_games', JSON.stringify(combined));
     } catch (err: any) {
       console.warn('[AIGameRepository] API fetch failed, using fallback:', err.message);
       const saved = localStorage.getItem('biol2402_games');
       if (saved) {
-        try { setGames(JSON.parse(saved)); } catch { setGames(FALLBACK_GAMES); }
+        try {
+          const parsed = JSON.parse(saved);
+          const combined = Array.isArray(parsed) ? [...parsed] : [];
+          FALLBACK_GAMES.forEach(fallback => {
+            if (!combined.some(g => g.url === fallback.url || g.id === fallback.id)) {
+              combined.push(fallback);
+            }
+          });
+          setGames(combined);
+        } catch {
+          setGames(FALLBACK_GAMES);
+        }
       } else {
         setGames(FALLBACK_GAMES);
       }
