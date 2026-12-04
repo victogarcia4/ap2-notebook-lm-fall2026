@@ -867,8 +867,64 @@
     "topic": "Genetics — Genotype, Phenotype & Allele Variation (AP-19-T-11-01)",
     "description": "Define homozygous, heterozygous, genotype, phenotype, allele variation, dominant and recessive genes.",
     "createdAt": "2026-11-28"
+  },
+  {
+    "id": "notebook-flores-jaqueline-exam1",
+    "title": "Blood Vessel Histology: Arteries, Arterioles & Venules NotebookLM (AP-19-M-01-01)",
+    "url": "https://notebook.google.com/notebook/c40e8de9-b74f-498c-9b47-cf17af89ac55",
+    "author": "Flores, Jaqueline",
+    "role": "student",
+    "examId": "exam1",
+    "topic": "Cardio: Vessels — Histological Layers & Functions (AP-19-M-01-01)",
+    "description": "Contrast histological layers and functions of elastic/muscular arteries, arterioles, and venules.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "notebook-flores-jaqueline-exam2",
+    "title": "Chemoreceptor Control of Alveolar Ventilation NotebookLM (AP-19-O-11-01)",
+    "url": "https://notebook.google.com/notebook/87684efa-7c33-4d56-98e6-d65e9d4c02a7",
+    "author": "Flores, Jaqueline",
+    "role": "student",
+    "examId": "exam2",
+    "topic": "Respiratory — Central & Peripheral Chemoreceptors (AP-19-O-11-01)",
+    "description": "Examine central/peripheral chemoreceptor controls regulating rate & depth of alveolar ventilation.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "notebook-flores-jaqueline-exam3",
+    "title": "Essential Vitamins & Minerals Metabolism NotebookLM (AP-19-Q-09-01)",
+    "url": "https://notebook.google.com/notebook/650852aa-b080-4e33-ae65-e8ff68e5dc3f",
+    "author": "Flores, Jaqueline",
+    "role": "student",
+    "examId": "exam3",
+    "topic": "Metabolism — Essential Vitamins & Minerals (AP-19-Q-09-01)",
+    "description": "Summarize nutritional requirements, classifications, and systemic functions of essential vitamins & minerals.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "notebook-flores-jaqueline-exam4",
+    "title": "Respiratory vs Renal Acid-Base Compensation Speed NotebookLM (AP-19-S-04-03)",
+    "url": "https://notebook.google.com/notebook/e65b02ed-c3e6-44d1-bb5a-ea50f3b91e1c",
+    "author": "Flores, Jaqueline",
+    "role": "student",
+    "examId": "exam4",
+    "topic": "Fluid/Acid-Base — Respiratory vs Renal Compensation (AP-19-S-04-03)",
+    "description": "Contrast speed and efficiency of respiratory compensation vs renal excretion of acid load.",
+    "createdAt": "2026-12-04"
+  },
+  {
+    "id": "notebook-flores-jaqueline-exam5",
+    "title": "Foundational Genetics, Alleles & Dominance NotebookLM (AP-19-T-11-01)",
+    "url": "https://notebook.google.com/notebook/a49ed9d1-1622-485c-ad5f-109c1d2ce437",
+    "author": "Flores, Jaqueline",
+    "role": "student",
+    "examId": "exam5",
+    "topic": "Genetics — Genotype, Phenotype & Allele Variation (AP-19-T-11-01)",
+    "description": "Define homozygous, heterozygous, genotype, phenotype, allele variation, dominant and recessive genes.",
+    "createdAt": "2026-12-04"
   }
 ]
+
 
 
 

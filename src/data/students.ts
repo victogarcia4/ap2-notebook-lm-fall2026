@@ -174,7 +174,51 @@ export const defaultStudents: Student[] = [
       exam5: "https://notebook.google.com/notebook/dcac908a-f23b-4abf-b3ef-fc43a07cd281"
     }
   },
-  { id: "7768690", name: "Flores, Jaqueline", gradeBasis: "Graded", units: "4.00", plan: "Associate Degree - Associate of Science (AS)", level: "Freshman" },
+  { 
+    id: "7768690", 
+    name: "Flores, Jaqueline", 
+    gradeBasis: "Graded", 
+    units: "4.00", 
+    plan: "Associate Degree - Associate of Science (AS)", 
+    level: "Freshman",
+    exam1: {
+      id: "AP-19-M-01-01",
+      chap: "15",
+      topic: "Cardio: Vessels",
+      desc: "Contrast histological layers and functions of elastic/muscular arteries, arterioles, and venules."
+    },
+    exam2: {
+      id: "AP-19-O-11-01",
+      chap: "19",
+      topic: "Respiratory",
+      desc: "Examine central/peripheral chemoreceptor controls regulating rate & depth of alveolar ventilation."
+    },
+    exam3: {
+      id: "AP-19-Q-09-01",
+      chap: "18",
+      topic: "Metabolism",
+      desc: "Summarize nutritional requirements, classifications, and systemic functions of essential vitamins & minerals."
+    },
+    exam4: {
+      id: "AP-19-S-04-03",
+      chap: "20",
+      topic: "Fluid/Acid-Base",
+      desc: "Contrast speed and efficiency of respiratory compensation vs renal excretion of acid load."
+    },
+    exam5: {
+      id: "AP-19-T-11-01",
+      chap: "24",
+      topic: "Genetics",
+      desc: "Define homozygous, heterozygous, genotype, phenotype, allele variation, dominant and recessive genes."
+    },
+    notebookLinks: {
+      exam1: "https://notebook.google.com/notebook/c40e8de9-b74f-498c-9b47-cf17af89ac55",
+      exam2: "https://notebook.google.com/notebook/87684efa-7c33-4d56-98e6-d65e9d4c02a7",
+      exam3: "https://notebook.google.com/notebook/650852aa-b080-4e33-ae65-e8ff68e5dc3f",
+      exam4: "https://notebook.google.com/notebook/e65b02ed-c3e6-44d1-bb5a-ea50f3b91e1c",
+      exam5: "https://notebook.google.com/notebook/a49ed9d1-1622-485c-ad5f-109c1d2ce437"
+    }
+  },
   { 
     id: "7859714", 
     name: "Flores Torres, William", 
