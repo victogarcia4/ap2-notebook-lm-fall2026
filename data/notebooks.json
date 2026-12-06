@@ -922,8 +922,20 @@
     "topic": "Genetics — Genotype, Phenotype & Allele Variation (AP-19-T-11-01)",
     "description": "Define homozygous, heterozygous, genotype, phenotype, allele variation, dominant and recessive genes.",
     "createdAt": "2026-12-04"
+  },
+  {
+    "id": "notebook-harrison-desmon-exam3",
+    "title": "Stomach Anatomy, Gastric Pits & Cells NotebookLM (AP-19-P-06-01)",
+    "url": "https://notebook.google.com/notebook/0b400357-1b94-4a89-a1b0-5704e8386811",
+    "author": "Harrison, Desmon",
+    "role": "student",
+    "examId": "exam3",
+    "topic": "Digestive — Stomach Anatomy, Gastric Pits & Juices (AP-19-P-06-01)",
+    "description": "Describe anatomy, gastric pits, cells (parietal, chief, G-cells) and chemical actions of stomach juices.",
+    "createdAt": "2026-12-06"
   }
 ]
+
 
 
 

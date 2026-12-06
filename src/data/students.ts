@@ -302,7 +302,23 @@ export const defaultStudents: Student[] = [
       exam5: "https://notebook.google.com/notebook/558690a1-3429-4ea3-930a-95d11820cfc9"
     }
   },
-  { id: "7216988", name: "Harrison, Desmon", gradeBasis: "Graded", units: "4.00", plan: "Associate Degree - Associate of Science (AS)", level: "Freshman" },
+  { 
+    id: "7216988", 
+    name: "Harrison, Desmon", 
+    gradeBasis: "Graded", 
+    units: "4.00", 
+    plan: "Associate Degree - Associate of Science (AS)", 
+    level: "Freshman",
+    exam3: {
+      id: "AP-19-P-06-01",
+      chap: "17",
+      topic: "Digestive",
+      desc: "Describe anatomy, gastric pits, cells (parietal, chief, G-cells) and chemical actions of stomach juices."
+    },
+    notebookLinks: {
+      exam3: "https://notebook.google.com/notebook/0b400357-1b94-4a89-a1b0-5704e8386811"
+    }
+  },
   { 
     id: "8076059", 
     name: "Henegariu, Sarah", 
