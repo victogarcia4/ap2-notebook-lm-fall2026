@@ -128,7 +128,44 @@ export const defaultStudents: Student[] = [
     }
   },
   { id: "7377841", name: "Boykin, Kalynn", gradeBasis: "Graded", units: "4.00", plan: "Associate Degree - Associate of Science (AS)", level: "Freshman" },
-  { id: "7320979", name: "Eguia, Chris", gradeBasis: "Graded", units: "4.00", plan: "Associate Degree - Associate of Science (AS)", level: "Freshman" },
+  { 
+    id: "7320979", 
+    name: "Eguia, Chris", 
+    gradeBasis: "Graded", 
+    units: "4.00", 
+    plan: "Associate Degree - Associate of Science (AS)", 
+    level: "Freshman",
+    exam2: {
+      id: "AP-19-O-07-02",
+      chap: "19",
+      topic: "Respiratory",
+      desc: "Explain physical pressure differentials and muscle activations for quiet vs forced inspiration."
+    },
+    exam3: {
+      id: "AP-19-Q-06-01",
+      chap: "18",
+      topic: "Metabolism",
+      desc: "Contrast systemic hormone distributions during absorptive (insulin) vs post-absorptive (glucagon) states."
+    },
+    exam4: {
+      id: "AP-19-S-03-01",
+      chap: "20",
+      topic: "Fluid/Acid-Base",
+      desc: "Describe cellular impacts and hormonal control of hypernatremia, hyponatremia, and hyperkalemia."
+    },
+    exam5: {
+      id: "AP-19-T-05-02",
+      chap: "23",
+      topic: "Development",
+      desc: "Describe embryogenesis of chorion, amnion, allantois, yolk sac, and functional syncytiotrophoblast roles."
+    },
+    notebookLinks: {
+      exam2: "https://notebook.google.com/notebook/c8705172-f09b-4cd9-9429-03969e76597b",
+      exam3: "https://notebook.google.com/notebook/37f0412d-63e8-4bff-8aa8-203beacd0c9e",
+      exam4: "https://notebook.google.com/notebook/34dd6969-6dc4-4943-b409-f05d48e07eb1",
+      exam5: "https://notebook.google.com/notebook/59fee02d-d9ef-4526-a3c2-afc72ccd9e37"
+    }
+  },
   { 
     id: "7735358", 
     name: "Escamilla, Desteny", 
@@ -309,14 +346,42 @@ export const defaultStudents: Student[] = [
     units: "4.00", 
     plan: "Associate Degree - Associate of Science (AS)", 
     level: "Freshman",
+    exam1: {
+      id: "AP-19-J-01-01",
+      chap: "13",
+      topic: "Endocrine",
+      desc: "Describe the general functions of the endocrine system and relate it to communication speed."
+    },
+    exam2: {
+      id: "AP-19-N-03-01",
+      chap: "16",
+      topic: "Lymphatic",
+      desc: "Compare and contrast innate (nonspecific) defenses with adaptive (specific) adaptive immunity."
+    },
     exam3: {
       id: "AP-19-P-06-01",
       chap: "17",
       topic: "Digestive",
       desc: "Describe anatomy, gastric pits, cells (parietal, chief, G-cells) and chemical actions of stomach juices."
     },
+    exam4: {
+      id: "AP-19-R-05-01",
+      chap: "21",
+      topic: "Urinary",
+      desc: "Contrast structure and local microvascular loops of cortical vs juxtamedullary nephrons."
+    },
+    exam5: {
+      id: "AP-19-T-01-02",
+      chap: "22",
+      topic: "Reproduction",
+      desc: "Describe stages of spermatogenesis, meiosis, blood-testis barrier, and Sertoli/Leydig cell signals."
+    },
     notebookLinks: {
-      exam3: "https://notebook.google.com/notebook/0b400357-1b94-4a89-a1b0-5704e8386811"
+      exam1: "https://notebook.google.com/notebook/aed4d449-3309-40d0-9a42-41bed2680c06",
+      exam2: "https://notebook.google.com/notebook/d7346e2b-00f4-41e2-b804-55d1eed64d07",
+      exam3: "https://notebook.google.com/notebook/0b400357-1b94-4a89-a1b0-5704e8386811",
+      exam4: "https://notebook.google.com/notebook/b7c3aa5d-7e09-41c6-88bf-30ea303336ab",
+      exam5: "https://notebook.google.com/notebook/d66824bf-7059-49a9-a869-3eecf0366fe3"
     }
   },
   { 

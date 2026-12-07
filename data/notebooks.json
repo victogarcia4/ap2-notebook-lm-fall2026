@@ -933,8 +933,98 @@
     "topic": "Digestive — Stomach Anatomy, Gastric Pits & Juices (AP-19-P-06-01)",
     "description": "Describe anatomy, gastric pits, cells (parietal, chief, G-cells) and chemical actions of stomach juices.",
     "createdAt": "2026-12-06"
+  },
+  {
+    "id": "notebook-eguia-chris-exam2",
+    "title": "Quiet vs. Forced Inspiration Dynamics NotebookLM (AP-19-O-07-02)",
+    "url": "https://notebook.google.com/notebook/c8705172-f09b-4cd9-9429-03969e76597b",
+    "author": "Eguia, Chris",
+    "role": "student",
+    "examId": "exam2",
+    "topic": "Respiratory — Quiet vs. Forced Inspiration Dynamics (AP-19-O-07-02)",
+    "description": "Explain physical pressure differentials and muscle activations for quiet vs forced inspiration.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "notebook-eguia-chris-exam3",
+    "title": "Absorptive vs. Post-Absorptive Hormone Dynamics NotebookLM (AP-19-Q-06-01)",
+    "url": "https://notebook.google.com/notebook/37f0412d-63e8-4bff-8aa8-203beacd0c9e",
+    "author": "Eguia, Chris",
+    "role": "student",
+    "examId": "exam3",
+    "topic": "Metabolism — Absorptive vs. Post-Absorptive States (AP-19-Q-06-01)",
+    "description": "Contrast systemic hormone distributions during absorptive (insulin) vs post-absorptive (glucagon) states.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "notebook-eguia-chris-exam4",
+    "title": "Electrolyte Imbalances & Hormonal Control NotebookLM (AP-19-S-03-01)",
+    "url": "https://notebook.google.com/notebook/34dd6969-6dc4-4943-b409-f05d48e07eb1",
+    "author": "Eguia, Chris",
+    "role": "student",
+    "examId": "exam4",
+    "topic": "Fluid/Acid-Base — Electrolyte Imbalances & Control (AP-19-S-03-01)",
+    "description": "Describe cellular impacts and hormonal control of hypernatremia, hyponatremia, and hyperkalemia.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "notebook-eguia-chris-exam5",
+    "title": "Embryogenesis & Extraembryonic Membranes NotebookLM (AP-19-T-05-02)",
+    "url": "https://notebook.google.com/notebook/59fee02d-d9ef-4526-a3c2-afc72ccd9e37",
+    "author": "Eguia, Chris",
+    "role": "student",
+    "examId": "exam5",
+    "topic": "Development — Extraembryonic Membranes & Syncytiotrophoblast (AP-19-T-05-02)",
+    "description": "Describe embryogenesis of chorion, amnion, allantois, yolk sac, and functional syncytiotrophoblast roles.",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "notebook-harrison-desmon-exam1",
+    "title": "Endocrine Functions & Communication Speed NotebookLM (AP-19-J-01-01)",
+    "url": "https://notebook.google.com/notebook/aed4d449-3309-40d0-9a42-41bed2680c06",
+    "author": "Harrison, Desmon",
+    "role": "student",
+    "examId": "exam1",
+    "topic": "Endocrine — General Functions & Communication Speed (AP-19-J-01-01)",
+    "description": "Describe the general functions of the endocrine system and relate it to communication speed.",
+    "createdAt": "2026-12-07"
+  },
+  {
+    "id": "notebook-harrison-desmon-exam2",
+    "title": "Innate vs Adaptive Immunity Defenses NotebookLM (AP-19-N-03-01)",
+    "url": "https://notebook.google.com/notebook/d7346e2b-00f4-41e2-b804-55d1eed64d07",
+    "author": "Harrison, Desmon",
+    "role": "student",
+    "examId": "exam2",
+    "topic": "Lymphatic — Innate vs Adaptive Immunity (AP-19-N-03-01)",
+    "description": "Compare and contrast innate (nonspecific) defenses with adaptive (specific) adaptive immunity.",
+    "createdAt": "2026-12-07"
+  },
+  {
+    "id": "notebook-harrison-desmon-exam4",
+    "title": "Cortical vs Juxtamedullary Nephrons & Microvasculature NotebookLM (AP-19-R-05-01)",
+    "url": "https://notebook.google.com/notebook/b7c3aa5d-7e09-41c6-88bf-30ea303336ab",
+    "author": "Harrison, Desmon",
+    "role": "student",
+    "examId": "exam4",
+    "topic": "Urinary — Cortical vs Juxtamedullary Nephrons (AP-19-R-05-01)",
+    "description": "Contrast structure and local microvascular loops of cortical vs juxtamedullary nephrons.",
+    "createdAt": "2026-12-07"
+  },
+  {
+    "id": "notebook-harrison-desmon-exam5",
+    "title": "Spermatogenesis, Blood-Testis Barrier & Hormonal Signals NotebookLM (AP-19-T-01-02)",
+    "url": "https://notebook.google.com/notebook/d66824bf-7059-49a9-a869-3eecf0366fe3",
+    "author": "Harrison, Desmon",
+    "role": "student",
+    "examId": "exam5",
+    "topic": "Reproduction — Spermatogenesis & Sertoli/Leydig Signals (AP-19-T-01-02)",
+    "description": "Describe stages of spermatogenesis, meiosis, blood-testis barrier, and Sertoli/Leydig cell signals.",
+    "createdAt": "2026-12-07"
   }
 ]
+
+
 
 
 
