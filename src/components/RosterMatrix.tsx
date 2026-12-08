@@ -201,13 +201,17 @@ export default function RosterMatrix({
                         <div className="flex items-center gap-2 flex-wrap">
                           <span>{displayName}</span>
                           {student.extraCredit && (
-                            <span
+                            <a
+                              href={student.extraCredit.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               title={`Extra Credit: ${student.extraCredit.title}`}
-                              className="inline-flex items-center gap-1 text-[9px] font-display font-black uppercase text-amber-900 bg-amber-300 border border-[#1E293B] rounded-full px-2 py-0.5 shadow-xs"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 text-[9px] font-display font-black uppercase text-amber-900 bg-amber-300 hover:bg-amber-400 border border-[#1E293B] rounded-full px-2 py-0.5 shadow-xs transition-colors"
                             >
                               <Sparkles className="w-2.5 h-2.5 text-amber-800" />
-                              <span>EC Game</span>
-                            </span>
+                              <span>{student.extraCredit.kind === 'notebook' ? 'EC NLM' : 'EC Game'}</span>
+                            </a>
                           )}
                         </div>
                       </td>

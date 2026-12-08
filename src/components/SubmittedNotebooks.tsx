@@ -727,12 +727,20 @@ export default function SubmittedNotebooks() {
                             <p className="text-[9px] font-display font-black uppercase tracking-wider text-[#64748B] mb-1">Student / Scholar</p>
                             <p className="font-display font-black text-[#1E293B] leading-tight">{formatPublicName(notebook.author, isInstructor)}</p>
                           </div>
-                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-display font-black uppercase px-2.5 py-1 rounded-full border-2 border-[#1E293B] ${
-                            isInstructor ? 'bg-[#F472B6] text-white' : 'bg-[#34D399] text-[#1E293B]'
-                          }`}>
-                            {isInstructor ? <Award className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
-                            <span>{isInstructor ? 'Faculty' : 'Student'}</span>
-                          </span>
+                          <div className="flex flex-col items-end gap-1.5">
+                            <span className={`inline-flex items-center gap-1.5 text-[10px] font-display font-black uppercase px-2.5 py-1 rounded-full border-2 border-[#1E293B] ${
+                              isInstructor ? 'bg-[#F472B6] text-white' : 'bg-[#34D399] text-[#1E293B]'
+                            }`}>
+                              {isInstructor ? <Award className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
+                              <span>{isInstructor ? 'Faculty' : 'Student'}</span>
+                            </span>
+                            {(notebook.topic.toLowerCase().includes('extra credit') || notebook.description.toLowerCase().includes('extra credit')) && (
+                              <span className="text-[9px] font-display font-black text-amber-900 uppercase tracking-wider bg-amber-300 px-2 py-0.5 border border-[#1E293B] rounded-md flex items-center gap-1 shadow-xs">
+                                <Sparkles className="w-2.5 h-2.5 text-amber-800" />
+                                <span>Extra Credit</span>
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         <h4 className="text-base font-display font-extrabold text-[#1E293B] mb-3 leading-snug">

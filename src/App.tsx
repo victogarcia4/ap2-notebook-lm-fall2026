@@ -189,7 +189,7 @@ export default function App() {
 3. **Lecture Exam 3 (Ch. 17-18):** \`${student.exam3?.id || ""}\` - ${student.exam3?.topic || ""}: ${student.exam3?.desc || ""}${student.notebookLinks?.exam3 ? `\n   * **NotebookLM:** ${student.notebookLinks.exam3}` : ''}${student.gameLinks?.exam3 ? `\n   * **AI Game:** [${student.gameLinks.exam3.title}](${student.gameLinks.exam3.url})` : ''}
 4. **Lecture Exam 4 (Ch. 20-21):** \`${student.exam4?.id || ""}\` - ${student.exam4?.topic || ""}: ${student.exam4?.desc || ""}${student.notebookLinks?.exam4 ? `\n   * **NotebookLM:** ${student.notebookLinks.exam4}` : ''}${student.gameLinks?.exam4 ? `\n   * **AI Game:** [${student.gameLinks.exam4.title}](${student.gameLinks.exam4.url})` : ''}
 5. **Lecture Exam 5 (Ch. 22-24):** \`${student.exam5?.id || ""}\` - ${student.exam5?.topic || ""}: ${student.exam5?.desc || ""}${student.notebookLinks?.exam5 ? `\n   * **NotebookLM:** ${student.notebookLinks.exam5}` : ''}${student.gameLinks?.exam5 ? `\n   * **AI Game:** [${student.gameLinks.exam5.title}](${student.gameLinks.exam5.url})` : ''}
-${student.extraCredit ? `\n## Extra Credit Submissions\n* **⭐ ${student.extraCredit.title}** (${student.extraCredit.topic})\n  * **Interactive Game:** ${student.extraCredit.url}\n` : ''}
+${student.extraCredit ? `\n## Extra Credit Submissions\n* **⭐ ${student.extraCredit.title}** (${student.extraCredit.topic})\n  * **${student.extraCredit.kind === 'notebook' ? 'NotebookLM Artifact' : 'Interactive Game'}:** ${student.extraCredit.url}\n` : ''}
 
 ---
 *Signed by Student and Instructor for Academic Term 2026.*

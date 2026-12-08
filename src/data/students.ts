@@ -2,7 +2,50 @@ import { Student } from '../types';
 
 export const defaultStudents: Student[] = [
   { id: "INSTRUCTOR", name: "Garcia M, Victor", gradeBasis: "Graded", units: "4.00", plan: "Faculty / Course Coordinator", level: "Instructor" },
-  { id: "7998227", name: "Alejandre, Barbara", gradeBasis: "Graded", units: "4.00", plan: "Associate Degree - Associate of Science (AS)", level: "Freshman" },
+  { 
+    id: "7998227", 
+    name: "Alejandre, Barbara", 
+    gradeBasis: "Graded", 
+    units: "4.00", 
+    plan: "Associate Degree - Associate of Science (AS)", 
+    level: "Freshman",
+    exam1: {
+      id: "AP-19-J-03-02",
+      chap: "13",
+      topic: "Endocrine",
+      desc: "Describe mechanisms of action of water-soluble vs lipid-soluble hormones."
+    },
+    exam2: {
+      id: "AP-19-N-02-01",
+      chap: "16",
+      topic: "Lymphatic",
+      desc: "Summarize anatomy and lymphoid roles of lymph nodes, spleen, red bone marrow, and thymus."
+    },
+    exam3: {
+      id: "AP-19-P-02-01",
+      chap: "17",
+      topic: "Digestive",
+      desc: "Contrast the basic histological layers of the canal: mucosa, submucosa, muscularis, and serosa."
+    },
+    exam4: {
+      id: "AP-19-R-05-01",
+      chap: "21",
+      topic: "Urinary",
+      desc: "Contrast structure and local microvascular loops of cortical vs juxtamedullary nephrons."
+    },
+    exam5: {
+      id: "AP-19-T-01-02",
+      chap: "22",
+      topic: "Reproduction",
+      desc: "Describe stages of spermatogenesis, meiosis, blood-testis barrier, and Sertoli/Leydig cell signals."
+    },
+    notebookLinks: {
+      exam1: "https://notebook.google.com/notebook/556e25d4-23e2-414c-9451-d97038868a02",
+      exam2: "https://notebook.google.com/notebook/00c1a100-37d8-44cd-8ccb-db2454096a71",
+      exam3: "https://notebook.google.com/notebook/1ec8bdb9-66b2-462a-be0f-c3364ed105d8",
+      exam4: "https://notebook.google.com/notebook/99d66b51-b1b8-4311-9e7a-9e6096aa75da"
+    }
+  },
   { 
     id: "8086296", 
     name: "Arzola Garza, Maria", 
@@ -382,6 +425,13 @@ export const defaultStudents: Student[] = [
       exam3: "https://notebook.google.com/notebook/0b400357-1b94-4a89-a1b0-5704e8386811",
       exam4: "https://notebook.google.com/notebook/b7c3aa5d-7e09-41c6-88bf-30ea303336ab",
       exam5: "https://notebook.google.com/notebook/d66824bf-7059-49a9-a869-3eecf0366fe3"
+    },
+    extraCredit: {
+      title: "Urinary System: Diuresis Stimulants & Fluid Balance",
+      url: "https://notebook.google.com/notebook/439078f8-a093-428b-9ef6-f08cd7fb16a4/artifact/14cabce9-1979-4566-aef8-11d628d39632?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_",
+      topic: "Urinary & Fluid Balance — Diuresis Stimulants & Fluid Balance",
+      examId: "exam4",
+      kind: "notebook"
     }
   },
   { 

@@ -166,8 +166,17 @@ export default function LearningContractModal({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[10px] font-display font-black text-amber-950 hover:text-white bg-amber-300 hover:bg-amber-600 px-3 py-1.5 rounded-md border-2 border-[#1E293B] shadow-[2px_2px_0px_0px_#1E293B] transition-all cursor-pointer mt-2.5 print:hidden"
                 >
-                  <Gamepad2 className="w-3.5 h-3.5 stroke-[2.5px]" />
-                  <span>Launch Extra Credit Game</span>
+                  {student.extraCredit.kind === 'notebook' ? (
+                    <>
+                      <BookOpen className="w-3.5 h-3.5 stroke-[2.5px]" />
+                      <span>Open Extra Credit NotebookLM</span>
+                    </>
+                  ) : (
+                    <>
+                      <Gamepad2 className="w-3.5 h-3.5 stroke-[2.5px]" />
+                      <span>Launch Extra Credit Game</span>
+                    </>
+                  )}
                   <ExternalLink className="w-3 h-3 stroke-[2.5px]" />
                 </a>
               </div>

@@ -1021,8 +1021,64 @@
     "topic": "Reproduction — Spermatogenesis & Sertoli/Leydig Signals (AP-19-T-01-02)",
     "description": "Describe stages of spermatogenesis, meiosis, blood-testis barrier, and Sertoli/Leydig cell signals.",
     "createdAt": "2026-12-07"
+  },
+  {
+    "id": "notebook-alejandre-barbara-exam1",
+    "title": "Water-Soluble vs Lipid-Soluble Hormone Action NotebookLM (AP-19-J-03-02)",
+    "url": "https://notebook.google.com/notebook/556e25d4-23e2-414c-9451-d97038868a02",
+    "author": "Alejandre, Barbara",
+    "role": "student",
+    "examId": "exam1",
+    "topic": "Endocrine — Water-Soluble vs Lipid-Soluble Hormones (AP-19-J-03-02)",
+    "description": "Describe mechanisms of action of water-soluble vs lipid-soluble hormones.",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "notebook-alejandre-barbara-exam2",
+    "title": "Lymphoid Organs: Nodes, Spleen, Marrow & Thymus NotebookLM (AP-19-N-02-01)",
+    "url": "https://notebook.google.com/notebook/00c1a100-37d8-44cd-8ccb-db2454096a71",
+    "author": "Alejandre, Barbara",
+    "role": "student",
+    "examId": "exam2",
+    "topic": "Lymphatic — Lymphoid Organs Anatomy & Roles (AP-19-N-02-01)",
+    "description": "Summarize anatomy and lymphoid roles of lymph nodes, spleen, red bone marrow, and thymus.",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "notebook-alejandre-barbara-exam3",
+    "title": "Alimentary Canal Histological Layers NotebookLM (AP-19-P-02-01)",
+    "url": "https://notebook.google.com/notebook/1ec8bdb9-66b2-462a-be0f-c3364ed105d8",
+    "author": "Alejandre, Barbara",
+    "role": "student",
+    "examId": "exam3",
+    "topic": "Digestive — Histological Layers of the GI Canal (AP-19-P-02-01)",
+    "description": "Contrast the basic histological layers of the canal: mucosa, submucosa, muscularis, and serosa.",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "notebook-alejandre-barbara-exam4",
+    "title": "Cortical vs Juxtamedullary Nephrons & Microvasculature NotebookLM (AP-19-R-05-01)",
+    "url": "https://notebook.google.com/notebook/99d66b51-b1b8-4311-9e7a-9e6096aa75da",
+    "author": "Alejandre, Barbara",
+    "role": "student",
+    "examId": "exam4",
+    "topic": "Urinary — Cortical vs Juxtamedullary Nephrons (AP-19-R-05-01)",
+    "description": "Contrast structure and local microvascular loops of cortical vs juxtamedullary nephrons.",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "notebook-harrison-desmon-exam4-ec",
+    "title": "Urinary System: Diuresis Stimulants & Fluid Balance NotebookLM (Extra Credit)",
+    "url": "https://notebook.google.com/notebook/439078f8-a093-428b-9ef6-f08cd7fb16a4/artifact/14cabce9-1979-4566-aef8-11d628d39632?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_",
+    "author": "Harrison, Desmon",
+    "role": "student",
+    "examId": "exam4",
+    "topic": "Urinary & Fluid Balance — Diuresis Stimulants & Fluid Balance (Extra Credit)",
+    "description": "Extra Credit NotebookLM artifact exploring urinary system diuresis stimulants and physiological fluid balance.",
+    "createdAt": "2026-12-08"
   }
 ]
+
 
 
 

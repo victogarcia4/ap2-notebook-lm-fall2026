@@ -29,6 +29,7 @@ export interface Student {
     url: string;
     topic: string;
     examId: 'exam1' | 'exam2' | 'exam3' | 'exam4' | 'exam5';
+    kind?: 'game' | 'notebook';
   };
 }
 
